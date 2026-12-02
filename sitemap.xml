@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!-- Replace the placeholder host with the confirmed staging hostname before publishing or submitting this sitemap. -->
+  <url><loc>https://REPLACE-WITH-STAGING-HOST/</loc></url>
+  <url><loc>https://REPLACE-WITH-STAGING-HOST/about.html</loc></url>
+  <url><loc>https://REPLACE-WITH-STAGING-HOST/projects/chahar-bagh-enclave.html</loc></url>
+  <url><loc>https://REPLACE-WITH-STAGING-HOST/projects/bismillah-garden.html</loc></url>
+  <url><loc>https://REPLACE-WITH-STAGING-HOST/listings.html</loc></url>
+  <url><loc>https://REPLACE-WITH-STAGING-HOST/enquiry.html</loc></url>
+  <url><loc>https://REPLACE-WITH-STAGING-HOST/contact.html</loc></url>
+</urlset>
