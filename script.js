@@ -3,6 +3,11 @@
   const menuButton = document.querySelector('.menu-toggle');
   const nav = document.querySelector('#primary-nav');
   if (menuButton && nav) {
+    const closeMenu = () => {
+      nav.classList.remove('is-open');
+      menuButton.setAttribute('aria-expanded', 'false');
+      menuButton.setAttribute('aria-label', 'Open navigation');
+    };
     menuButton.addEventListener('click', () => {
       const open = menuButton.getAttribute('aria-expanded') === 'true';
       menuButton.setAttribute('aria-expanded', String(!open));
@@ -10,10 +15,12 @@
       nav.classList.toggle('is-open', !open);
     });
     nav.addEventListener('click', event => {
-      if (event.target.closest('a')) {
-        nav.classList.remove('is-open');
-        menuButton.setAttribute('aria-expanded', 'false');
-        menuButton.setAttribute('aria-label', 'Open navigation');
+      if (event.target.closest('a')) closeMenu();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
+        closeMenu();
+        menuButton.focus();
       }
     });
   }
@@ -21,7 +28,11 @@
 
   const waNumber = '923184090694';
   document.querySelectorAll('[data-whatsapp]').forEach(link => {
-    link.href = `https://wa.me/${waNumber}`;
+    // Keep an authored `text` query parameter (project-specific message) while
+    // normalizing the destination to the company WhatsApp number.
+    const target = new URL(link.href, window.location.href);
+    target.pathname = `/${waNumber}`;
+    link.href = target.href;
     if (!link.target) link.target = '_blank';
     link.rel = 'noopener';
   });
